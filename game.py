@@ -91,6 +91,7 @@ def creer_equipe(db):
 # Ajouter des emplacements pour épée, casque, plastron, jambière et bottes dans le dictionnaire du personnage
     # retourner le personnage avec les équipements ajoutés
 
+
 def lancer_combat_a_mort(db, joueur, equipe):
     monstres = recuperer_monstres_db(db)
     joueur.actual_wave = 1
@@ -100,12 +101,15 @@ def lancer_combat_a_mort(db, joueur, equipe):
         victoire = lancer_vague(joueur, equipe, monstre)
         if victoire:
             joueur.actual_wave += 1
+
             # Afficher l'inventaire du joueur avec les objets drop du monstre
-            # Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
+            
+            
     return joueur.actual_wave
 
 # Afficher l'inventaire du joueur avec les objets drop du monstre
-    # Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
+    # Recupérer les objets drop du monstre 
+    # Ajouter à l'inventaire du joueur les objets drop du monstre
     # Choisir une action à faire avec les objets drop (équiper, quitter) 
 
 # Choisir une action à faire avec les objets drop (équiper, desequipper, continuer)
@@ -144,11 +148,29 @@ def lancer_combat_a_mort(db, joueur, equipe):
         # Sinon
             # Afficher un message d'erreur et retourner à la sélection d'action
 
-# Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
-    # Récupérer les objets que le monstre peut drop
-    # Faire le drop
-    # Ajouter les objets drop à l'inventaire du joueur
+# Recupérer les objets drop du monstre 
+    # Liste des objets drop du monstre
+    # Récupérer les objets tous les objets que le monstre peut drop
+    # Récupérer les chances de le drop
+    # Prendre les objets droppable un par un
+    # retourner la liste des objets droppés par le monstre
 
+    
+# Pour tous les objets que le monstre peut drop
+    # Pour tous les objets que le monstre peut drop
+        # Récupérer la rareté de l'objet actuel
+        # Faire le tirage au sort pour savoir si l'objet est droppé ou non
+    
+
+# Pour toutes les chances de drop
+    # Pour toutes les chances de drop
+        # Si la rareté correspond à celle de l'objet.
+            # Récupérer la probabilité de drop de l'objet.
+            # Générer un nombre aléatoire entre 0 et 1.
+            # Si le tirage est inférieur à la probabilité de drop, ajouter l'objet à la liste des objets droppés.   
+                # Ajouter l'objet à la liste des objets droppés.
+            # break
+        
 def copy_entity(entite):
     return copy.deepcopy(entite)
 
