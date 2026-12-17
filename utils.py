@@ -15,6 +15,8 @@ def connect_db():
 def close_db():
     client.close()
 
+# Aller chercher toutes les difficultés dans la DB
+    # Retorune les difficultés dans un tableau
 
 def recuperer_persos_db(db):
     return list(db["characters"].find())

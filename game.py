@@ -121,22 +121,28 @@ def lancer_combat_a_mort(db, joueur, equipe):
         
 # Choisir un un objet à deséquiper
     # Choisir un personnage de l'équipe pour déséquiper l'objet
-    # Choisir l'objet
-    # Faire les modifications statiques sur le personnage
-    # Rajouter l'objet déséquipé à l'inventaire du joueur
+    # Si personnage a des équipement
+        # Choisir l'objet
+        # Faire les modifications statiques sur le personnage
+        # Rajouter l'objet déséquipé à l'inventaire du joueur
+    # Sinon 
+        # Message d'erreur et retourner à la sélection d'action
+    
 
 # Choisir un un objet à équiper
+    # Si l'inventaire du joueur est vide
+        # Afficher un message d'erreur et retourner à la sélection d'action
+        # break
     # Faire le choix de l'objet à équiper
     # Chosir un personnage de l'équipe pour équiper l'objet
     
  # Chosir un personnage de l'équipe pour équiper l'objet
     # Choisir un personnage
-        # Vérifier si le personnage n'a pas déjà un objet équipé dans l'emplacement correspondant
+        # si le personnage n'a pas déjà un objet équipé dans l'emplacement correspondant
             # Equiper l'objet sur le personnage
-            # Faire les modifications stat
-
-# Choisir un objet à équiper
-    # Faire le choix de
+            # Faire les modifications statstiques sur le personnage
+        # Sinon
+            # Afficher un message d'erreur et retourner à la sélection d'action
 
 # Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
     # Récupérer les objets que le monstre peut drop
@@ -159,7 +165,16 @@ def est_equipe_en_vie(equipe):
     return False
 
 def selectionner_monstre_aleatoire(monstres):
+    # Sélectionner la difficulté en fonction de la vague
+    # Sélectionner les personnages avec la difficulté 
+    # Retourner un monstre aléatoire parmi les monstres de la difficulté sélectionnée
     return random.choice(monstres)
+
+# Sélectionner la difficulté en fonction de la vague
+    # Aller chercher toutes les difficultés dans la DB
+    # Pour chaque difficulté
+        # Si la vague actuelle du joueur est comprise entre min_level et max_level
+            # Retourner la difficulté correspondante
 
 def recuperer_membres_en_vie(equipe):
     membres_en_vie = []
