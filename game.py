@@ -13,8 +13,6 @@ from utils import (
     
 )
 
-
-
 def lancer_jeu(db):
     joueur = creer_joueur(db)
 
@@ -72,7 +70,7 @@ def create_perso_message(perso):
     return f"{perso['name']} - ATK : {perso['ATK']} - HP : {perso['HP']} - DEF : {perso['DEF']}"
 
 
-def create_persos_message(persos):
+def create_persos_message():
     message = "Choisissez un perso parmi les suivants:"
     return message
 
@@ -86,7 +84,7 @@ def afficher_equipe(equipe):
 
 
 def get_perso_choice(persos):
-    message = create_persos_message(persos)
+    message = create_persos_message()
     persos_choice = [create_perso_message(perso) for perso in persos]
     choice = get_valid_choice(message, persos_choice, error_message_choice)
     return choice
@@ -121,6 +119,7 @@ def lancer_combat_a_mort(db, joueur, equipe):
     return joueur.actual_wave
 
 
+
 def copy_entity(entite):
     return copy.deepcopy(entite)
 
@@ -141,6 +140,8 @@ def est_equipe_en_vie(equipe):
 
 
 def selectionner_monstre_aleatoire(monstres):
+    # Recupérer la difficulté par rapport à la vague actuelle du joueur
+    # Récupérer les monstres de la difficulté correspondante
     return random.choice(monstres)
 
 
