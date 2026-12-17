@@ -1,6 +1,7 @@
-from utils import (close_db, connect_db, get_score_db, get_valid_choice, get_top_scores, afficher_scores)
-from game import lancer_jeu
+from utils import (close_db, connect_db, get_score_db)
+from game import lancer_jeu, get_top_scores
 from constant import MENU, error_message_choice
+from interface import get_valid_choice, afficher_scores
 
 
 def lancer_processus(choice, db):

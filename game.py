@@ -1,17 +1,16 @@
 import copy
 import random
 
-from constant import TEAM_SIZE, error_message_choice
-from interface import afficher_evenements
+from constant import TEAM_SIZE, error_message_choice, TOP_SCORES_COUNT
+from interface import afficher_evenements, get_valid_choice, afficher_scores
 from models import Joueur
 from utils import (
     enregistrer_score,
     est_nom_unique,
     recuperer_monstres_db,
     recuperer_persos_db,
-    get_valid_choice,
-    replay,
-    afficher_leaderboard_joueur,
+    get_score_db,
+    
 )
 
 
@@ -214,3 +213,26 @@ def lancer_vague(joueur, equipe, monstre):
         # input("")
 
     return est_equipe_en_vie(equipe)
+
+
+def replay():
+    choice = get_valid_choice(
+        "Voulez-vous rejouer ?\n1. Oui\n2. Non\nEntrez votre choix: ",
+        ["1. Oui", "2. Non"], None)
+    return choice == 1
+
+
+def get_sorted_scores(list_scores):
+    scores = sorted(list_scores, key=lambda x: x["waves"], reverse=True)
+    return scores
+
+
+def get_top_scores(list_scores):
+    scores = get_sorted_scores(list_scores)
+    return scores[:TOP_SCORES_COUNT]
+
+def afficher_leaderboard_joueur(db, player):
+    scores_db = get_score_db(db)
+    scores_db.append(player)
+    scores = get_top_scores(scores_db)
+    afficher_scores(scores)

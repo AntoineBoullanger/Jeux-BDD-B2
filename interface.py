@@ -1,7 +1,7 @@
 import os
 
 from time import sleep
-
+from InquirerPy import inquirer
 from rich.console import Console
 from rich.panel import Panel
 from rich.columns import Columns
@@ -64,4 +64,22 @@ def afficher_evenements(player, evenements):
         console.print(titre_tour)
         console.print(Columns([team, infos, monster]))
 
-        sleep(2)
+        sleep(0.5)
+        
+        
+def afficher_scores(scores):
+    for score in scores:
+        print(f"{score['player_name']} : {score['waves']}")
+    sleep(5)
+
+
+
+
+def get_valid_choice(message, options, error_message):
+    clear_console()
+    choice = inquirer.select(
+        message=message,
+        choices=options,
+        max_height=10,
+    ).execute()
+    return options.index(choice) + 1
