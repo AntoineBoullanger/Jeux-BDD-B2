@@ -15,7 +15,6 @@ from utils import (
 
 def lancer_jeu(db):
     joueur = creer_joueur(db)
-
     while True:
         equipe = creer_equipe(db)
         waves = lancer_combat_a_mort(db, joueur, equipe)
@@ -26,10 +25,8 @@ def lancer_jeu(db):
             break
     enregistrer_score(db, joueur.to_db_score())
     
-    
 def afficher_score(joueur):
     print(f"Score de {joueur.name}: {joueur.waves}")
-
 
 def est_nom_valide(nom, db):
     if len(nom) < 3 or len(nom) > 20:
@@ -37,7 +34,6 @@ def est_nom_valide(nom, db):
     if not est_nom_unique(nom, db):
         return False
     return True
-
 
 def recuperer_nom_valide(db):
     while True:
@@ -47,16 +43,12 @@ def recuperer_nom_valide(db):
             return nom
         print("Nom invalide ou déjà utilisé, veuillez réessayer.")
 
-
 def creer_joueur(db):
     nom_joueur = recuperer_nom_valide(db)
-
     return Joueur(nom_joueur)
-
 
 def est_equipe_complete(equipe):
     return len(equipe) >= TEAM_SIZE
-
 
 def creer_liste_persos_dispo(persos_db, equipe):
     persos_dispo = persos_db.copy()
@@ -69,11 +61,9 @@ def creer_liste_persos_dispo(persos_db, equipe):
 def create_perso_message(perso):
     return f"{perso['name']} - ATK : {perso['ATK']} - HP : {perso['HP']} - DEF : {perso['DEF']}"
 
-
 def create_persos_message():
     message = "Choisissez un perso parmi les suivants:"
     return message
-
 
 def afficher_equipe(equipe):
     for i in range(TEAM_SIZE):
@@ -82,55 +72,56 @@ def afficher_equipe(equipe):
         else:
             print(f"{i + 1}. [Vide]")
 
-
 def get_perso_choice(persos):
     message = create_persos_message()
     persos_choice = [create_perso_message(perso) for perso in persos]
     choice = get_valid_choice(message, persos_choice, error_message_choice)
     return choice
 
-
-# 				Creer une equipe
-# 					recuperer perso depuis la DB
-# 					Boucle tant que l'equipe n'est pas complete
-# 						Afficher equipe
-# 						creer la liste des persos dispo (persos, team)
-# 						recuperer un choix valide (persos dispos)
-# 						Ajouter le perso choisi a l'equipe
 def creer_equipe(db):
     persos_db = recuperer_persos_db(db)
     equipe = []
     while not est_equipe_complete(equipe):
-        # afficher_equipe(equipe)
         persos_dispo = creer_liste_persos_dispo(persos_db, equipe)
         choix = get_perso_choice(persos_dispo)
+        # Ajouter le personnage choisi à l'équipe avec épée, casque, plastron, jambière et bottes en emplacement vide
         equipe.append(persos_dispo[choix - 1])
     return equipe
 
+# Ajouter des emplacements pour épée, casque, plastron, jambière et bottes dans le dictionnaire du personnage
+    # retourner le personnage avec les équipements ajoutés
 
 def lancer_combat_a_mort(db, joueur, equipe):
     monstres = recuperer_monstres_db(db)
     joueur.actual_wave = 1
+    # Ajouter un inventaire pour les objets drop
     while est_equipe_en_vie(equipe):
         monstre = selectionner_monstre_aleatoire(monstres)
         victoire = lancer_vague(joueur, equipe, monstre)
         if victoire:
             joueur.actual_wave += 1
+            # Afficher l'inventaire du joueur avec les objets drop du monstre
+            
+            # Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
     return joueur.actual_wave
 
+# Afficher l'inventaire du joueur avec les objets drop du monstre
+    # Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
+    # Afficher l'inventaire du joueur 
 
+# Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
+    # Récupérer les objets que le monstre peut drop
+    # Faire le drop
+    # Ajouter les objets drop à l'inventaire du joueur
 
 def copy_entity(entite):
     return copy.deepcopy(entite)
 
-
 def copy_team(equipe):
     return [copy_entity(membre) for membre in equipe]
 
-
 def est_entite_en_vie(entite):
     return entite["HP"] > 0
-
 
 def est_equipe_en_vie(equipe):
     for membre in equipe:
@@ -138,12 +129,8 @@ def est_equipe_en_vie(equipe):
             return True
     return False
 
-
 def selectionner_monstre_aleatoire(monstres):
-    # Recupérer la difficulté par rapport à la vague actuelle du joueur
-    # Récupérer les monstres de la difficulté correspondante
     return random.choice(monstres)
-
 
 def recuperer_membres_en_vie(equipe):
     membres_en_vie = []
@@ -151,7 +138,6 @@ def recuperer_membres_en_vie(equipe):
         if est_entite_en_vie(membre):
             membres_en_vie.append(membre)
     return membres_en_vie
-
 
 def choose_target_in_team(equipe):
     return random.choice(equipe)
@@ -182,39 +168,15 @@ def monstre_attaque_equipe(monstre, equipe):
                        "monster": copy_entity(monstre), "team": copy_team(equipe)})
     return evenements
 
-
-# lancer vague (equipe, monstre)
-# 	Boucle tant que monstre et equipe sont en vie
-# 		recuperer liste des membres de l'equipe en vie
-# 		equipe attaque monstre
-# 			Pour chaque membre de l'equipe en vie
-# 				attaque monstre
-# 		monstre attaque equipe
-# 			selectionner une cible
-# 			attaquer cible
-# 		afficher les evenements du tour
-# 			Afficher Etat des entites
-# 				Afficher equipe
-# 				Afficher Monstre
-# 			Affiche les evenements
-# 			Afficher Etat des entites
-# 	retourner est equipe en vie ?
 def lancer_vague(joueur, equipe, monstre):
     while est_entite_en_vie(monstre) and est_equipe_en_vie(equipe):
-        # TODO: Affichage RICH
         evenements = []
-
         membres_en_vie = recuperer_membres_en_vie(equipe)
-
         evenements += equipe_attaque_monstre(membres_en_vie, monstre)
         evenements += monstre_attaque_equipe(monstre, equipe)
-
         afficher_evenements(joueur, evenements)
-
-        # input("")
-
+        # 
     return est_equipe_en_vie(equipe)
-
 
 def replay():
     choice = get_valid_choice(
@@ -222,11 +184,9 @@ def replay():
         ["1. Oui", "2. Non"], None)
     return choice == 1
 
-
 def get_sorted_scores(list_scores):
     scores = sorted(list_scores, key=lambda x: x["waves"], reverse=True)
     return scores
-
 
 def get_top_scores(list_scores):
     scores = get_sorted_scores(list_scores)

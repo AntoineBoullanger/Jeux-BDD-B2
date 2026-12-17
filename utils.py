@@ -23,15 +23,6 @@ def recuperer_persos_db(db):
 def recuperer_monstres_db(db):
     return list(db["monsters"].find())
 
-# Recupérer la difficulté par rapport à la vague actuelle du joueur
-    # Pour tous les éléments dans difficulté
-        # Si la vague actuelle du joueur est comprise entre min_level et max_level
-            # Retourn la difficulté correspondante
-
-# Récupérer les monstres de la difficulté correspondante
-    # Récupérer tous les monstres de la difficulté correspondante
-
-
 def est_nom_unique(nom, db):
     if db["scores"].find_one({"player_name": nom}):
         return False
