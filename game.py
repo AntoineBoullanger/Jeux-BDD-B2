@@ -113,15 +113,16 @@ def lancer_combat_a_mort(db, joueur, equipe):
     # Choisir une action à faire avec les objets drop (équiper, quitter) 
 
 # Choisir une action à faire avec les objets drop (équiper, desequipper, continuer)
-    # Faire le choix
-    # Si choix est équiper
-        # Choisir un un objet à équiper
-    # Si choix est desequipper
-        # Choisir un un objet à deséquiper
-    # Si choix est continuer
-        # Passe à la suite du jeu
-    # Sinon 
-        # Relancer 
+    # Tant que vrai
+        # Faire le choix
+        # Si choix est équiper
+            # Choisir un un objet à équiper
+        # Si choix est desequipper
+            # Choisir un un objet à deséquiper
+        # Si choix est continuer
+            # Passe à la suite du jeu
+        # Sinon 
+            # Relancer 
         
 # Choisir un un objet à deséquiper
     # Choisir un personnage de l'équipe pour déséquiper l'objet
@@ -135,23 +136,43 @@ def lancer_combat_a_mort(db, joueur, equipe):
 
 # Choisir un un objet à équiper
     # Si l'inventaire du joueur est vide
-        # Afficher un message d'erreur et retourner à la sélection d'action
-        # break
-    # Faire le choix de l'objet à équiper
-    # Chosir un personnage de l'équipe pour équiper l'objet
+        # Faire le choix de l'objet à équiper
+        # Chosir un personnage de l'équipe pour équiper l'objet
+    # Sinon
+        # Afficher un message d'erreur et retourner à la sélection d'action   
+        
+# Faire le choix de l'objet à équiper
+    # Afficher les objets avec les stats
+    
+# Afficher les objets avec les stats
+    # Pour chaque objet
+        # afficher ses stats
     
  # Chosir un personnage de l'équipe pour équiper l'objet
+    #  Chercher l'objet dans la db
     # Choisir un personnage
-        # si le personnage n'a pas déjà un objet équipé dans l'emplacement correspondant
+    # si le personnage n'a pas déjà un objet équipé dans l'emplacement correspondant
             # Equiper l'objet sur le personnage
+            # Retirer l'objet de l'inventaire du joueur
             # Faire les modifications statstiques sur le personnage
-        # Sinon
-            # Afficher un message d'erreur et retourner à la sélection d'action
+    # Sinon
+        # Afficher un message d'erreur et retourner à la sélection d'action
+        
+# Choisir un personnage
+    # Afficher le personnage avec ses stats et ses équipements
+
+# Afficher le personnage avec ses stats et ses équipements
+    # Pour chaque personnage
+        # Afficher le personnage
+    
+
+# Faire les modifications statstiques sur le personnage
+    # Ajouter les stats de l'objet aux stats du personnage
+
 
 # Recupérer les objets drop du monstre 
     # Liste des objets drop du monstre
     # Récupérer les objets tous les objets que le monstre peut drop
-    # Récupérer les chances de le drop
     # Prendre les objets droppable un par un
     # retourner la liste des objets droppés par le monstre
 
@@ -159,17 +180,22 @@ def lancer_combat_a_mort(db, joueur, equipe):
 # Pour tous les objets que le monstre peut drop
     # Pour tous les objets que le monstre peut drop
         # Récupérer la rareté de l'objet actuel
-        # Faire le tirage au sort pour savoir si l'objet est droppé ou non
-    
+        # Si letirage au sort est concluant
+            # Ajouter l'objet à la liste des objets droppés par le monstre
+        
+
+
+# Récupérer la rareté de l'objet actuel
+    # Récupérer la rareté de l'objet actuel
+    # Récupérer la probabilité de drop de rareté
+
 
 # Pour toutes les chances de drop
-    # Pour toutes les chances de drop
-        # Si la rareté correspond à celle de l'objet.
-            # Récupérer la probabilité de drop de l'objet.
-            # Générer un nombre aléatoire entre 0 et 1.
-            # Si le tirage est inférieur à la probabilité de drop, ajouter l'objet à la liste des objets droppés.   
-                # Ajouter l'objet à la liste des objets droppés.
-            # break
+    # Chosiir un nombre aléatoire entre 0 et 1
+    # Si le tirage est inférieur à la probabilité de drop, ajouter l'objet à la liste des objets droppés. 
+        # retourne True
+    # retourne False
+
         
 def copy_entity(entite):
     return copy.deepcopy(entite)

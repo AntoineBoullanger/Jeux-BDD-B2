@@ -39,7 +39,17 @@ def get_score_db(db):
     return list(db.scores.find())
 
 
-
+# Recupéré la liste de chance
+    # Retourne
+    
+# Récupéré la rareté d'un objet
+    # Retourne
+ 
+# Retourne la proba de drop
+    # Retorune
+    
+# Retourne un objet
+    # retourne
 
 
 
