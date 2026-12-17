@@ -1,57 +1,94 @@
-import utils, game, sys
+from utils import (close_db, connect_db, get_score_db, get_valid_choice, get_top_scores, afficher_scores)
+from game import lancer_jeu
+from constant import MENU, error_message_choice
 
-# Afficher le menu
-def menu():
-    # Demander le pseudo
-    pseudo_player = ask_pseudo_to_player()
-    # tant que vrai
-    while True:
-        # Demander un choix valide
-        choice_select_start = game.ask_valid_choice(["Lancer la partie","Voir le classement","Quitter"])
-        # Rediriger en fonction du choix 
-        redirection_choice(choice_select_start, pseudo_player)
-        
-# Demander le pseudo
-def ask_pseudo_to_player():
-    # Tant que vrai
-    while True:
-        # Demander un pseudo
-        pseudo_player = input("Quel est ton pseudo : ")
-        # Si le pseudo respect les conditions
-        if is_pseudo_respect_condition(pseudo_player):
-            # Retourne pseudo
-            return pseudo_player
-        # Affichage erreur
-        print("Pseudo doit être entre 3 et 10 caractères")
-              
-# pseudo utilisé
-def is_pseudo_respect_condition(pseudo_player):
-    # Si pseudo respect la longueur
-    if not game.is_between_min_max(3,len(pseudo_player),10):
-            # retourne faux
-            return False
-    # si pseudo utilisé
-    if not pseudo_player in utils.list_users():
-        print("Bienvenue sur le jeu")
-        # ajouter le pseudo
-        utils.add_pseudo_bdd(pseudo_player)
-    return True
-    
 
-# Diriger en fonction du choix
-def redirection_choice(choice, pseudo):
-    # Si égal à 1
+def lancer_processus(choice, db):
     if choice == 1:
-        # Lancer la partie
-        game.start_game(pseudo)
-    # Elif égal à 2
+        lancer_jeu(db)
     elif choice == 2:
-        # Voir le classement
-        game.show_top_ranking()
-    # Sinon
+        afficher_leaderboard(db)
+    elif choice == 3:
+        close_db()
+        print("Fermeture du programme")
+        exit()
     else:
-        # Quitter le code
-        sys.exit()
-        
+        print("Choix invalide")
+
+
+# BOUCLE INFINI
+# 	Faire choisir utilisateur
+# 		recuperer un choix valide (message, options, erreur)
+# 			tant que INFINI
+# 				Afficher les options
+# 				demander un choix
+# 				si choix est valid
+# 					renvoyer le choix
+# 				erreur()
+# 			Validite:
+# 				verifier que le choix est un entier
+# 				verifier que le choix est dans un interval
+
+
+
+
+
+def create_menu_message():
+    message = "Entrez votre choix: "
+    return message
+
+
+def is_valid(choice, options):
+
+    if not choice.isdigit():
+        return False
+
+    choice = int(choice)
+
+    if choice < 1 or choice > len(options):
+        return False
+
+    return True
+
+
+def get_menu_choice():
+    message = create_menu_message()
+    choice = get_valid_choice(message, MENU, error_message_choice)
+    return choice
+
+
+def replay():
+    choice = get_valid_choice(
+        "Voulez-vous rejouer ?\n1. Oui\n2. Non\nEntrez votre choix: ",
+        ["1. Oui", "2. Non"], error_message_choice)
+    return choice == 1
+
+
+
+
+
+# 		2 : Afficher LeaderBoard (DB)
+# 			Recuperer les scores
+# 			Trier les scores
+# 			Recuperer les 3 plus grands scores [-3:-1]
+# 			Afficher les scores
+# 				pour score dans scores
+# 					Afficher score
+
+
+def afficher_leaderboard(db):
+    scores_db = get_score_db(db)
+    scores = get_top_scores(scores_db)
+    afficher_scores(scores)
+
+
+
+def main():
+    db = connect_db()
+    while True:
+        choice = get_menu_choice()
+        lancer_processus(choice, db)
+
+
 if __name__ == "__main__":
-    menu()
+    main()

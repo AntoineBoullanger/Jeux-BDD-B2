@@ -1,38 +1,83 @@
-from pymongo import MongoClient
+import os
 
-client = MongoClient("mongodb://localhost:27017/")
-db = client["base"]
+import pymongo
+from time import sleep
+from InquirerPy import inquirer
 
-# Liste des pseudos
-def list_users():
-    # Retourne la liste des pseudos
-    return [doc["name"] for doc in db["users"].find({}, {"name": 1, "_id": 0})]
+from constant import DB_NAME, TOP_SCORES_COUNT
+from interface import clear_console
 
-# Ajouter pseudo à la bdd
-def add_pseudo_bdd(pseudo):
-    # Ajouter à la bdd
-    db["users"].insert_one({"name" : pseudo, "score" : []})
-    
-# Liste des personnage
-def list_characters_on_bdd(name_of_table):
-    # Retourne liste des personnage
-    return list(db[name_of_table].find({}, { "_id": 0}))
 
-  
-# Enregistrer le résultat dans la bdd
-def save_result(pseudo, result):
-    # Aller chercher la liste de résultat
-    list_score = db["users"].find_one({"name" : pseudo},{"_id" : 0,"score" : 1})["score"]
-    # Ajouter le résulter à la liste
-    list_score.append(result)
-    # Trier la liste dans l'ordre décorissant
-    list_score_max_to_min = sorted(list_score, reverse=True)
-    # Mettre sur la bdd
-    db["users"].update_one({"name": pseudo}, {"$set": {"score": list_score_max_to_min}})
-    
-# Chercher la liste avec pseudo + résultat
-def recup_score_result():
-    # Retourne liste de pseudo + résultat
-    return list(db["users"].find({},{"_id" : 0}))
-    
-    
+# Ouvrir DB
+client = pymongo.MongoClient(os.getenv("MONGO_URL"))
+
+
+def connect_db():
+    db = client[DB_NAME]
+    return db
+
+
+def close_db():
+    client.close()
+
+
+def recuperer_persos_db(db):
+    return list(db["characters"].find())
+
+
+def recuperer_monstres_db(db):
+    return list(db["monsters"].find())
+
+
+def est_nom_unique(nom, db):
+    if db["scores"].find_one({"player_name": nom}):
+        return False
+    return True
+
+
+def enregistrer_score(db, score):
+    db.scores.insert_one(score)
+
+
+def get_score_db(db):
+    return list(db.scores.find())
+
+
+def get_valid_choice(message, options, error_message):
+    clear_console()
+    choice = inquirer.select(
+        message=message,
+        choices=options,
+        max_height=10,
+    ).execute()
+    return options.index(choice) + 1
+
+
+def replay():
+    choice = get_valid_choice(
+        "Voulez-vous rejouer ?\n1. Oui\n2. Non\nEntrez votre choix: ",
+        ["1. Oui", "2. Non"], None)
+    return choice == 1
+
+
+def get_sorted_scores(list_scores):
+    scores = sorted(list_scores, key=lambda x: x["waves"], reverse=True)
+    return scores
+
+
+def get_top_scores(list_scores):
+    scores = get_sorted_scores(list_scores)
+    return scores[:TOP_SCORES_COUNT]
+
+
+def afficher_scores(scores):
+    for score in scores:
+        print(f"{score['player_name']} : {score['waves']}")
+    sleep(0.5)
+
+
+def afficher_leaderboard_joueur(db, player):
+    scores_db = get_score_db(db)
+    scores_db.append(player)
+    scores = get_top_scores(scores_db)
+    afficher_scores(scores)
