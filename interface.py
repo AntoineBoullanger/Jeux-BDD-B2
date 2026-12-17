@@ -28,17 +28,14 @@ def creer_titre_tour(player):
 def creer_text_equipe(equipe):
     return "\n".join([f"{membre['name']} - HP: {membre['HP']}" for membre in equipe])
 
-
 def creer_team_panel(equipe):
     text_equipe = creer_text_equipe(equipe)
     col_team = Panel(text_equipe, title="🟢 Equipe",
                      border_style="green", expand=True)
     return col_team
 
-
 def creer_text_monstre(monstre):
     return f"{monstre['name']} - HP: {monstre['HP']}"
-
 
 def creer_monstre_panel(monstre):
     text_monstre = creer_text_monstre(monstre)
@@ -46,12 +43,10 @@ def creer_monstre_panel(monstre):
                         border_style="red", expand=True)
     return col_monstre
 
-
 def creer_infos_panel(evenement):
     message = evenement["message"]
     panel = Panel(message, title="Infos", border_style="yellow", expand=True)
     return panel
-
 
 def afficher_evenements(player, evenements):
     titre_tour = creer_titre_tour(player)
@@ -63,17 +58,12 @@ def afficher_evenements(player, evenements):
         infos = creer_infos_panel(evenement)
         console.print(titre_tour)
         console.print(Columns([team, infos, monster]))
-
         sleep(0.5)
-        
-        
+                
 def afficher_scores(scores):
     for score in scores:
         print(f"{score['player_name']} : {score['waves']}")
     sleep(5)
-
-
-
 
 def get_valid_choice(message, options, error_message):
     clear_console()

@@ -101,13 +101,42 @@ def lancer_combat_a_mort(db, joueur, equipe):
         if victoire:
             joueur.actual_wave += 1
             # Afficher l'inventaire du joueur avec les objets drop du monstre
-            
             # Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
     return joueur.actual_wave
 
 # Afficher l'inventaire du joueur avec les objets drop du monstre
     # Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
-    # Afficher l'inventaire du joueur 
+    # Choisir une action à faire avec les objets drop (équiper, quitter) 
+
+# Choisir une action à faire avec les objets drop (équiper, desequipper, continuer)
+    # Faire le choix
+    # Si choix est équiper
+        # Choisir un un objet à équiper
+    # Si choix est desequipper
+        # Choisir un un objet à deséquiper
+    # Si choix est continuer
+        # Passe à la suite du jeu
+    # Sinon 
+        # Relancer 
+        
+# Choisir un un objet à deséquiper
+    # Choisir un personnage de l'équipe pour déséquiper l'objet
+    # Choisir l'objet
+    # Faire les modifications statiques sur le personnage
+    # Rajouter l'objet déséquipé à l'inventaire du joueur
+
+# Choisir un un objet à équiper
+    # Faire le choix de l'objet à équiper
+    # Chosir un personnage de l'équipe pour équiper l'objet
+    
+ # Chosir un personnage de l'équipe pour équiper l'objet
+    # Choisir un personnage
+        # Vérifier si le personnage n'a pas déjà un objet équipé dans l'emplacement correspondant
+            # Equiper l'objet sur le personnage
+            # Faire les modifications stat
+
+# Choisir un objet à équiper
+    # Faire le choix de
 
 # Recupérer les objets drop du monstre et les ajouter à l'inventaire du joueur
     # Récupérer les objets que le monstre peut drop
