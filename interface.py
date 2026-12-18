@@ -58,7 +58,7 @@ def afficher_evenements(player, evenements):
         infos = creer_infos_panel(evenement)
         console.print(titre_tour)
         console.print(Columns([team, infos, monster]))
-        sleep(0.5)
+        sleep(1)
                 
 def afficher_scores(scores):
     for score in scores:

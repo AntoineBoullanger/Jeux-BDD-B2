@@ -15,6 +15,9 @@ from utils import (
 
 def lancer_jeu(db):
     joueur = creer_joueur(db)
+    lancer_processus_jeu(db, joueur)
+    
+def lancer_processus_jeu(db, joueur):
     while True:
         creer_equipe(db, joueur)
         waves = lancer_combat_a_mort(db, joueur)
@@ -81,18 +84,23 @@ def creer_equipe(db, joueur):
         persos_dispo = creer_liste_persos_dispo(persos_db, joueur.equipe)
         choix = get_perso_choice(persos_dispo)-1
         # Ajouter le personnage choisi à l'équipe avec épée, casque, plastron, jambière et bottes en emplacement vide
-        joueur.equipe.append(Character(
-            name=persos_dispo[choix]["name"], 
-            ATK=persos_dispo[choix]["ATK"], 
-            DEF=persos_dispo[choix]["DEF"], 
-            HP=persos_dispo[choix]["HP"],
-            head=None,
-            chest=None,
-            legs=None,
-            feet=None,
-            weapon=None
-        ))
+        add_perso_to_equipe(joueur, persos_dispo, choix)
     return joueur.equipe
+
+# Ajouter le personnage choisi à l'équipe avec épée, casque, plastron, jambière et bottes en emplacement vide
+def add_perso_to_equipe(joueur, persos_dispo, choix):
+    joueur.equipe.append(Character(
+        name=persos_dispo[choix]["name"], 
+        ATK=persos_dispo[choix]["ATK"], 
+        DEF=persos_dispo[choix]["DEF"], 
+        max_HP=persos_dispo[choix]["HP"],
+        HP=persos_dispo[choix]["HP"],
+        head=None,
+        chest=None,
+        legs=None,
+        feet=None,
+        weapon=None
+        ))
 
 # Ajouter des emplacements pour épée, casque, plastron, jambière et bottes dans le dictionnaire du personnage
     # retourner le personnage avec les équipements ajoutés
@@ -107,28 +115,35 @@ def lancer_combat_a_mort(db, joueur):
         victoire = lancer_vague(joueur)
         if victoire:
             joueur.actual_wave += 1
+            # Afficher l'inventaire du joueur avec les objets drop du monstre et la sauvegarde de la partie
         joueur.enemies.clear()
-            # Afficher l'inventaire du joueur avec les objets drop du monstre
+           
             
             
     return joueur.actual_wave
 
-# Afficher l'inventaire du joueur avec les objets drop du monstre
+# Afficher l'inventaire du joueur avec les objets drop du monstre et la sauvegarde de la partie
     # Recupérer les objets drop du monstre 
     # Ajouter à l'inventaire du joueur les objets drop du monstre
     # Choisir une action à faire avec les objets drop (équiper, quitter) 
 
-# Choisir une action à faire avec les objets drop (équiper, desequipper, continuer)
+# Choisir une action à faire avec les objets drop (équiper, desequipper, sauvegarder, continuer)
     # Tant que vrai
         # Faire le choix
         # Si choix est équiper
             # Choisir un un objet à équiper
         # Si choix est desequipper
             # Choisir un un objet à deséquiper
+        # Si choix est sauvegarder
+            # Sauvegarder la partie
+            # Retourner au menu de base
         # Si choix est continuer
             # Passe à la suite du jeu
         # Sinon 
             # Relancer 
+            
+# Sauvegarder la partie
+    # Enregistrer l'état actuel du jeu dans un fichier de sauvegarde dans la bdd
         
 # Choisir un un objet à deséquiper
     # Choisir un personnage de l'équipe pour déséquiper l'objet
@@ -251,7 +266,7 @@ def choose_target_in_team(equipe):
 
 def infliger_degats(atk, defn):
     degats = max(atk.ATK - defn.DEF, 1)
-    defn.HP = max(defn.HP - degats, 0)
+    defn.infliger_degats(degats)
     return f"{atk.name} inflige {degats} degats a {defn.name}"
 
 

@@ -15,30 +15,30 @@ difficultes = db["difficultes"]
 
 
 list_characters = [
-    {"name": "Clovis Ier", "ATK": 18, "DEF": 17, "HP": 120},
-    {"name": "Charlemagne", "ATK": 22, "DEF": 19, "HP": 140},
-    {"name": "Philippe Auguste", "ATK": 20, "DEF": 18, "HP": 125},
-    {"name": "Saint Louis", "ATK": 16, "DEF": 22, "HP": 150},
-    {"name": "Philippe IV le Bel", "ATK": 19, "DEF": 19, "HP": 120},
-    {"name": "Charles VII", "ATK": 17, "DEF": 16, "HP": 110},
-    {"name": "Louis XI", "ATK": 21, "DEF": 17, "HP": 115},
-    {"name": "François Ier", "ATK": 23, "DEF": 15, "HP": 125},
-    {"name": "Henri IV", "ATK": 20, "DEF": 20, "HP": 135},
-    {"name": "Louis XIV", "ATK": 24, "DEF": 21, "HP": 145}
+    {"name": "Clovis Ier", "ATK": 18, "DEF": 18, "HP": 125},
+    {"name": "Charlemagne", "ATK": 21, "DEF": 19, "HP": 135},
+    {"name": "Philippe Auguste", "ATK": 20, "DEF": 19, "HP": 130},
+    {"name": "Saint Louis", "ATK": 17, "DEF": 22, "HP": 145},
+    {"name": "Philippe IV le Bel", "ATK": 19, "DEF": 20, "HP": 130},
+    {"name": "Charles VII", "ATK": 18, "DEF": 18, "HP": 125},
+    {"name": "Louis XI", "ATK": 21, "DEF": 18, "HP": 125},
+    {"name": "François Ier", "ATK": 23, "DEF": 17, "HP": 130},
+    {"name": "Henri IV", "ATK": 20, "DEF": 21, "HP": 140},
+    {"name": "Louis XIV", "ATK": 22, "DEF": 22, "HP": 145}
 ]
 
 
 list_enemies = [
-    {"name": "Empire romain", "ATK": 10, "DEF": 5, "HP": 55, "niveau": 1, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Angleterre", "ATK": 13, "DEF": 7, "HP": 70, "niveau": 1, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Saint-Empire romain germanique", "ATK": 15, "DEF": 10, "HP": 85, "niveau": 2, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Allemagne", "ATK": 17, "DEF": 11, "HP": 95, "niveau": 2, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Prusse", "ATK": 18, "DEF": 12, "HP": 105, "niveau": 3, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Autriche", "ATK": 20, "DEF": 14, "HP": 115, "niveau": 3, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Espagne", "ATK": 22, "DEF": 15, "HP": 125, "niveau": 4, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Russie", "ATK": 23, "DEF": 16, "HP": 135, "niveau": 4, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Empire ottoman", "ATK": 25, "DEF": 18, "HP": 145, "niveau": 5, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
-    {"name": "Bourgogne", "ATK": 27, "DEF": 20, "HP": 160, "niveau": 5, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]}
+    {"name": "Empire romain", "ATK": 12, "DEF": 7, "HP": 70, "niveau": 1, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Angleterre", "ATK": 14, "DEF": 8, "HP": 80, "niveau": 1, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Saint-Empire romain germanique", "ATK": 15, "DEF": 10, "HP": 95, "niveau": 2, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Allemagne", "ATK": 17, "DEF": 11, "HP": 105, "niveau": 2, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Prusse", "ATK": 18, "DEF": 13, "HP": 115, "niveau": 3, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Autriche", "ATK": 20, "DEF": 14, "HP": 125, "niveau": 3, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Espagne", "ATK": 21, "DEF": 15, "HP": 135, "niveau": 4, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Russie", "ATK": 22, "DEF": 16, "HP": 145, "niveau": 4, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Empire ottoman", "ATK": 24, "DEF": 18, "HP": 155, "niveau": 5, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]},
+    {"name": "Bourgogne", "ATK": 25, "DEF": 19, "HP": 165, "niveau": 5, "drop": ["Casque en cuir", "Plastron en cuir", "Jambière en cuir", "Bottes en cuir", "Épée en bois"]}
 ]
 
 list_drop = [

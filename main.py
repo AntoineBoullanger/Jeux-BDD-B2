@@ -9,12 +9,41 @@ def lancer_processus(choice, db):
         lancer_jeu(db)
     elif choice == 2:
         afficher_leaderboard(db)
-    elif choice == 3:
+    # Si choix est 3, Restaurer la partie depuis la base de données
+        # Restaurer l'état du jeu depuis la base de données
+    elif choice == 4:
         close_db()
         print("Fermeture du programme")
         exit()
     else:
         print("Choix invalide")
+        
+# Restaurer l'état du jeu depuis la base de données
+    # Prendre les sauvegardes dans la bdd
+    # Liste des personnages de l'équipe du joueur
+    # Si sauvegardes vide
+        # Message d'erreur pas de sauvegarde trouvée
+    # else
+        # Créer le joueur avec les informations de la base de données
+        # Lancer processus de jeu
+        # Supprimmer la sauvegarde de la base de données
+    
+    
+# Liste des personnages de l'équipe du joueur
+    # Prendre les personnages de la bdd
+    # Faire le choix de la sauvegarde à restaurer
+    # Créer l'équipe
+    # retourner l'équipe du joueur
+        
+# Créer l'équipe
+    # liste equipe
+    # Pour chaque personnage de l'équipe du joueur
+        # Ajouter le personnage à l'équipe du joueur
+    # retourner l'équipe du joueur
+    
+# Faire le choix de la sauvegarde à restaurer
+    # Afficher chaque sauvegarde
+    # retourne le nombre
 
 def create_menu_message():
     message = "Entrez votre choix: "

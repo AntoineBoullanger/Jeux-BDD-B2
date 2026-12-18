@@ -51,7 +51,8 @@ def get_score_db(db):
 # Retourne un objet
     # retourne
 
-
+# Enregistrer l'état actuel du jeu dans un fichier de sauvegarde dans la bdd
+    # Enregistre les équipes (nom, vie restante, équipement), vague actuelle, inventaire du joueur
 
 
 

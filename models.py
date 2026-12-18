@@ -2,12 +2,13 @@ from constant import TEAM_SIZE
 
 
 class Joueur:
-    def __init__(self, name, waves, actual_wave, equipe, enemies):
+    def __init__(self, name, waves, actual_wave, equipe, enemies, inventory):
         self.name = name
         self.waves = waves
         self.actual_wave = actual_wave
         self.equipe = equipe
         self.enemies = enemies
+        self.inventory = inventory
         
     def afficher_score(self):
         print(f"{self.name} a atteint la vague {self.waves}")
@@ -18,17 +19,25 @@ class Joueur:
     def est_equipe_complete(self):
         return len(self.equipe) >= TEAM_SIZE
     
+
+    
 class Character:
     def __init__(self, name, ATK, DEF, HP, head=None, chest=None, legs=None, feet=None, weapon=None):
         self.name = name
         self.ATK = ATK
         self.DEF = DEF
+        self.max_HP = HP
         self.HP = HP
         self.head = head
         self.chest = chest
         self.legs = legs
         self.feet = feet
         self.weapon = weapon
+        
+    def infliger_degats(self, degats):
+        self.HP -= degats
+        if self.HP < 0:
+            self.HP = 0
         
         
 class Enemy(Character):
