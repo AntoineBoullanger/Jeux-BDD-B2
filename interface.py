@@ -12,7 +12,6 @@ console = Console()
 
 
 def clear_console():
-    # 'nt' correspond à Windows, 'posix' correspond à Linux et macOS
     os.system('cls' if os.name == 'nt' else 'clear')
 
 

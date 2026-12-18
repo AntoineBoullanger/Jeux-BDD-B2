@@ -10,7 +10,6 @@ from utils import (
     recuperer_monstres_db,
     recuperer_persos_db,
     get_score_db,
-    
 )
 
 def lancer_jeu(db):
@@ -114,9 +113,6 @@ def lancer_combat_a_mort(db, joueur):
             joueur.actual_wave += 1
             # Afficher l'inventaire du joueur avec les objets drop du monstre et la sauvegarde de la partie
         joueur.enemies.clear()
-           
-            
-            
     return joueur.actual_wave
 
 # Afficher l'inventaire du joueur avec les objets drop du monstre et la sauvegarde de la partie
@@ -264,7 +260,7 @@ def choose_target_in_team(equipe):
     return random.choice(equipe)
 
 
-def infliger_degats(atk, defn):
+def infliger_degats_au_peros(atk, defn):
     degats = max(atk.ATK - defn.DEF, 1)
     defn.infliger_degats(degats)
     return f"{atk.name} inflige {degats} degats a {defn.name}"
@@ -275,10 +271,10 @@ def equipe_attaque_monstre(membres_en_vie, monstre):
     for membre in membres_en_vie:
         # recupérer les enemis en vie
         # Si les enemis sont pas en vie
-            # break
-        # choisir un enemis en vie au hasard
+            # break 
+        # Choisir un enemis à attaquer
         if est_entite_en_vie(monstre):
-            evenements.append({"message": infliger_degats(membre, monstre),
+            evenements.append({"message": infliger_degats_au_peros(membre, monstre),
                                "team": copy_team(membres_en_vie), "monster": copy_entity(monstre)})
     return evenements
 
@@ -298,7 +294,7 @@ def monstre_attaque_equipe(monstre, equipe):
     if not est_entite_en_vie(monstre):
         return []
     target = choose_target_in_team(membres_en_vie)
-    evenements.append({"message": infliger_degats(monstre, target),
+    evenements.append({"message": infliger_degats_au_peros(monstre, target),
                        "monster": copy_entity(monstre), "team": copy_team(equipe)})
     return evenements
 
