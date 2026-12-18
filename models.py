@@ -24,10 +24,10 @@ class Joueur:
 class Character:
     def __init__(self, name, ATK, DEF, HP, head=None, chest=None, legs=None, feet=None, weapon=None):
         self.name = name
-        self.ATK = ATK
-        self.DEF = DEF
+        self.atk = ATK
+        self.defe = DEF
         self.max_HP = HP
-        self.HP = HP
+        self.hp = HP
         self.head = head
         self.chest = chest
         self.legs = legs
@@ -35,9 +35,9 @@ class Character:
         self.weapon = weapon
         
     def infliger_degats(self, degats):
-        self.HP -= degats
-        if self.HP < 0:
-            self.HP = 0
+        self.hp -= degats
+        if self.hp < 0:
+            self.hp = 0
         
         
 class Enemy(Character):

@@ -25,7 +25,7 @@ def creer_titre_tour(player):
 
 
 def creer_text_equipe(equipe):
-    return "\n".join([f"{membre.name} - HP: {membre.HP}" for membre in equipe])
+    return "\n".join([f"{membre.name} - HP: {membre.hp}/{membre.max_HP}" for membre in equipe])
 
 def creer_team_panel(equipe):
     text_equipe = creer_text_equipe(equipe)
@@ -34,7 +34,7 @@ def creer_team_panel(equipe):
     return col_team
 
 def creer_text_monstre(monstre):
-    return f"{monstre.name} - HP: {monstre.HP}"
+    return f"{monstre.name} - HP: {monstre.hp}/{monstre.max_HP}"
 
 def creer_monstre_panel(monstre):
     text_monstre = creer_text_monstre(monstre)
@@ -60,6 +60,7 @@ def afficher_evenements(player, evenements):
         sleep(1)
                 
 def afficher_scores(scores):
+    clear_console()
     for score in scores:
         print(f"{score['player_name']} : {score['waves']}")
     sleep(5)

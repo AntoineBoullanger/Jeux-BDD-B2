@@ -17,6 +17,9 @@ def close_db():
 
 # Aller chercher toutes les difficultés dans la DB
     # Retorune les difficultés dans un tableau
+def get_all_difficulties(db):
+    return list(db["difficultes"].find({}))
+
 
 def recuperer_persos_db(db):
     return list(db["characters"].find())

@@ -11,7 +11,7 @@ def lancer_processus(choice, db):
         afficher_leaderboard(db)
     # Si choix est 3, Restaurer la partie depuis la base de données
         # Restaurer l'état du jeu depuis la base de données
-    elif choice == 4:
+    elif choice == 3:
         close_db()
         print("Fermeture du programme")
         exit()

@@ -10,6 +10,7 @@ from utils import (
     recuperer_monstres_db,
     recuperer_persos_db,
     get_score_db,
+    get_all_difficulties,
 )
 
 def lancer_jeu(db):
@@ -17,14 +18,11 @@ def lancer_jeu(db):
     lancer_processus_jeu(db, joueur)
     
 def lancer_processus_jeu(db, joueur):
-    while True:
-        creer_equipe(db, joueur)
-        waves = lancer_combat_a_mort(db, joueur)
-        joueur.waves = waves
-        joueur.afficher_score()
-        afficher_leaderboard_joueur(db, joueur.to_db_score())
-        if not replay():
-            break
+    creer_equipe(db, joueur)
+    waves = lancer_combat_a_mort(db, joueur)
+    joueur.waves = waves
+    joueur.afficher_score()
+    afficher_leaderboard_joueur(db, joueur.to_db_score())
     enregistrer_score(db, joueur.to_db_score())
 
 def est_nom_valide(nom, db):
@@ -44,7 +42,7 @@ def recuperer_nom_valide(db):
 
 def creer_joueur(db):
     nom_joueur = recuperer_nom_valide(db)
-    return Joueur(nom_joueur,0,0,[],[])
+    return Joueur(nom_joueur,0,0,[],[],[])
 
 
 
@@ -91,7 +89,6 @@ def add_perso_to_equipe(joueur, persos_dispo, choix):
         name=persos_dispo[choix]["name"], 
         ATK=persos_dispo[choix]["ATK"], 
         DEF=persos_dispo[choix]["DEF"], 
-        max_HP=persos_dispo[choix]["HP"],
         HP=persos_dispo[choix]["HP"],
         head=None,
         chest=None,
@@ -107,7 +104,7 @@ def lancer_combat_a_mort(db, joueur):
     joueur.actual_wave = joueur.waves + 1
     # Ajouter un inventaire pour les objets drop
     while est_equipe_en_vie(joueur.equipe):
-        selectionner_monstre_aleatoire(joueur , monstres)
+        selectionner_monstre_aleatoire(db,joueur , monstres)
         victoire = lancer_vague(joueur)
         if victoire:
             joueur.actual_wave += 1
@@ -225,7 +222,7 @@ def copy_team(equipe):
     return [copy_entity(membre) for membre in equipe]
 
 def est_entite_en_vie(entite):
-    return entite.HP > 0
+    return entite.hp > 0
 
 def est_equipe_en_vie(equipe):
     for membre in equipe:
@@ -233,16 +230,27 @@ def est_equipe_en_vie(equipe):
             return True
     return False
 
-def selectionner_monstre_aleatoire(joueur, monstres):
+def selectionner_monstre_aleatoire(db, joueur, monstres):
+    difficulte = get_difficulte_by_wave(db, joueur.actual_wave)
+    list_monstres_difficulty = [monstre for monstre in monstres if monstre["niveau"] == difficulte["niveau"]]
+    enemie = random.choice(list_monstres_difficulty)
+    joueur.enemies.append(Enemy(name=enemie["name"], ATK=enemie["ATK"], DEF=enemie["DEF"], HP=enemie["HP"], drop=enemie["drop"]))
+
+    
     # Sélectionner la difficulté en fonction de la vague
     # Sélectionner les personnages avec la difficulté 
     # Ajouter les monstres jusqu'à ce que la liste enemis soit pleine
         # Selectionner un perso aléatoire
-        enemie = random.choice(monstres)
+        
         # Ajouter un monstre aléatoire parmi les monstres de la difficulté sélectionnée
-        joueur.enemies.append(Enemy(name=enemie["name"], ATK=enemie["ATK"], DEF=enemie["DEF"], HP=enemie["HP"], drop=enemie["drop"]))
         
 
+
+def get_difficulte_by_wave(db, wave):
+    all_difficulties = get_all_difficulties(db)
+    for difficulte in all_difficulties:
+        if difficulte["min_wave"] <= wave <= difficulte["max_wave"]:
+            return difficulte
 # Sélectionner la difficulté en fonction de la vague
     # Aller chercher toutes les difficultés dans la DB
     # Pour chaque difficulté
@@ -261,7 +269,7 @@ def choose_target_in_team(equipe):
 
 
 def infliger_degats_au_peros(atk, defn):
-    degats = max(atk.ATK - defn.DEF, 1)
+    degats = max(atk.atk - defn.defe, 1)
     defn.infliger_degats(degats)
     return f"{atk.name} inflige {degats} degats a {defn.name}"
 
@@ -306,12 +314,6 @@ def lancer_vague(joueur):
         evenements += monstre_attaque_equipe(joueur.enemies[0], joueur.equipe)
         afficher_evenements(joueur, evenements)
     return est_equipe_en_vie(joueur.equipe)
-
-def replay():
-    choice = get_valid_choice(
-        "Entrez votre choix: ",
-        ["1. Oui", "2. Non"], None)
-    return choice == 1
 
 def get_sorted_scores(list_scores):
     scores = sorted(list_scores, key=lambda x: x["waves"], reverse=True)
