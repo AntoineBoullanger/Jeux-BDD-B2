@@ -44,13 +44,23 @@ def get_score_db(db):
 
 # Recupéré la liste de chance
     # Retourne
-    
+
+def get_rarity_of_object_type(db,drop):
+    rarity = db["drops"].find_one({"name": drop})["rarity"]
+    return rarity
+
 # Récupéré la rareté d'un objet
     # Retourne
- 
+
+def get_probability_of_rarity(db,rarity_of_object):
+    probability = db["chances_drop"].find_one({"name": rarity_of_object})["chance"]
+    return probability
 # Retourne la proba de drop
     # Retorune
     
+def get_object_stat(db, object):
+    object_stat = db["drops"].find_one({"name": object})
+    return object_stat
 # Retourne un objet
     # retourne
 

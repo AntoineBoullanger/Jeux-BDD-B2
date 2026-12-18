@@ -11,6 +11,9 @@ from utils import (
     recuperer_persos_db,
     get_score_db,
     get_all_difficulties,
+    get_rarity_of_object_type,
+    get_probability_of_rarity,
+    get_object_stat,
 )
 
 def lancer_jeu(db):
@@ -108,18 +111,40 @@ def lancer_combat_a_mort(db, joueur):
         victoire = lancer_vague(joueur)
         if victoire:
             joueur.actual_wave += 1
-            # Afficher l'inventaire du joueur avec les objets drop du monstre et la sauvegarde de la partie
+            show_possible_actions(db, joueur)
         joueur.enemies.clear()
     return joueur.actual_wave
-
 # Afficher l'inventaire du joueur avec les objets drop du monstre et la sauvegarde de la partie
-    # Recupérer les objets drop du monstre 
+
+def show_possible_actions(db, joueur):
+    monster_drop_objects(db, joueur)
+    choose_action_mid_round(db, joueur)
+# Afficher l'inventaire du joueur avec les objets drop du monstre et la sauvegarde de la partie
     # Ajouter à l'inventaire du joueur les objets drop du monstre
     # Choisir une action à faire avec les objets drop (équiper, quitter) 
 
+def choose_action_mid_round(db, joueur):
+    while True:
+        choice = get_valid_choice("Choisissez une action:",["  1. Equiper un objet", "  2. Déséquiper un objet", "  3. Sauvegarder la partie", "  4. Continuer"], error_message_choice)
+        if redirect_action_choice(db, joueur, choice) == "continuer":
+            break
+
+
+def redirect_action_choice(db, joueur, choice):
+    if choice == 1:
+        equiper_objet(db, joueur)
+        pass
+    elif choice == 2:
+        desequiper_objet(db, joueur)
+        # Déséquiper un objet
+        pass
+    elif choice == 3:
+        # Sauvegarder la partie
+        pass
+    elif choice == 4:
+        # Continuer
+        return "continuer"
 # Choisir une action à faire avec les objets drop (équiper, desequipper, sauvegarder, continuer)
-    # Tant que vrai
-        # Faire le choix
         # Si choix est équiper
             # Choisir un un objet à équiper
         # Si choix est desequipper
@@ -129,36 +154,83 @@ def lancer_combat_a_mort(db, joueur):
             # Retourner au menu de base
         # Si choix est continuer
             # Passe à la suite du jeu
-        # Sinon 
-            # Relancer 
             
 # Sauvegarder la partie
     # Enregistrer l'état actuel du jeu dans un fichier de sauvegarde dans la bdd
-        
+
+def desequiper_objet(db, joueur):
+    character = choose_character(joueur)
+    object_character = get_object_character(character)
+    if object_character:
+        object = choose_object_to_desequip(object_character)
+        setattr(character, get_object_stat(db, object)["type"], None)
+        joueur.inventory.append(object)
+        modify_character_stats_moins(character, object, db)
+    else:
+        print("Erreur: Le personnage n'a pas d'objet équipé.")
 # Choisir un un objet à deséquiper
     # Choisir un personnage de l'équipe pour déséquiper l'objet
+    # Recupérer les équipements du personnage
     # Si personnage a des équipement
         # Choisir l'objet
-        # Faire les modifications statiques sur le personnage
+        # Retirer l'objet de l'équipement du personnage
         # Rajouter l'objet déséquipé à l'inventaire du joueur
+        # Enlever les modifications statiques sur le personnage
     # Sinon 
         # Message d'erreur et retourner à la sélection d'action
-    
 
+def modify_character_stats_moins(character, object, db):
+    object_stat = get_object_stat(db, object)
+    character.add_atk(-object_stat["ATK"])
+    character.add_def(-object_stat["DEF"])
+    character.add_hp(-object_stat["HP"])
+# Enlever les modifications statiques sur le personnage
+    # Chercher l'objet dans la db
+    # Enlever les stats attaque
+    # Enlever les stats défense
+    # Enlever les stats HP
+
+def get_object_character(character):
+    object_character = [character.head, character.chest, character.legs, character.feet, character.weapon]
+    obcject_character_filter = [obj for obj in object_character if obj is not None]
+    return obcject_character_filter
+ # Recupérer les équipements du personnage
+    # Récupérer les équipements du personnage
+    # Enlever les Nones de la liste des équipements du personnage
+
+def choose_object_to_desequip(object_character):
+    choice = get_valid_choice("Choisissez un objet à déséquiper:", [f"{obj}" for obj in object_character], error_message_choice)
+    return object_character[choice-1]
+# Choisir l'objet
+    # Choisir un équipement à déséquiper
+    
+    
+def equiper_objet(db, joueur):
+    if joueur.inventory:
+        object = choose_object_to_equip(joueur)
+        choose_character_to_equip(db, joueur, object)
 # Choisir un un objet à équiper
-    # Si l'inventaire du joueur est vide
+    # Si l'inventaire du joueur n'est pas vide
         # Faire le choix de l'objet à équiper
         # Chosir un personnage de l'équipe pour équiper l'objet
     # Sinon
         # Afficher un message d'erreur et retourner à la sélection d'action   
-        
+
+def choose_object_to_equip(joueur):
+    choice = get_valid_choice("Choisissez un objet à équiper:", [object for object in joueur.inventory], error_message_choice)
+    return joueur.inventory[choice-1]
 # Faire le choix de l'objet à équiper
     # Afficher les objets avec les stats
-    
-# Afficher les objets avec les stats
-    # Pour chaque objet
-        # afficher ses stats
-    
+
+def choose_character_to_equip(db, joueur, object):
+    object_stat = get_object_stat(db, object)
+    characters = choose_character(joueur)
+    if getattr(characters, object_stat["type"]) is None:
+        setattr(characters, object_stat["type"], object)
+        joueur.inventory.remove(object)
+        modify_character_stats_plus(characters, object_stat)
+    else:
+        print("Erreur: Le personnage a déjà un objet équipé dans cet emplacement.")
  # Chosir un personnage de l'équipe pour équiper l'objet
     #  Chercher l'objet dans la db
     # Choisir un personnage
@@ -168,51 +240,63 @@ def lancer_combat_a_mort(db, joueur):
             # Faire les modifications statstiques sur le personnage
     # Sinon
         # Afficher un message d'erreur et retourner à la sélection d'action
-        
+
+def choose_character(joueur):
+    choice = get_valid_choice("Choisissez un personnage:", [f"{perso.name} \n {perso.defe} Def - {perso.hp}/{perso.max_HP} Hp - {perso.atk} Atk \n   Head : {perso.head}\n   Chest : {perso.chest}\n   Legs : {perso.legs}\n   Feet : {perso.feet}\n   Weapon : {perso.weapon}" for perso in joueur.equipe], error_message_choice)
+    return joueur.equipe[choice-1]
 # Choisir un personnage
     # Afficher le personnage avec ses stats et ses équipements
 
-# Afficher le personnage avec ses stats et ses équipements
-    # Pour chaque personnage
-        # Afficher le personnage
     
-
+def modify_character_stats_plus(character, object_stat):
+    character.add_atk(object_stat["ATK"])
+    character.add_def(object_stat["DEF"])
+    character.add_hp(object_stat["HP"])
 # Faire les modifications statstiques sur le personnage
     # Ajouter les stats attaque et défense
     # Ajouter les stats HP
-    
-# Ajouter les stats HP
-    # Si HP + PV actuels > HP max
-        # HP = HP max
-    # Sinon
-        # HP = HP + PV actuels
 
-
+def monster_drop_objects(db,joueur):
+    liste_drop_objects_all_monster = get_monster_drop_objects(joueur)
+    liste_drop_objects_monster(db,joueur,liste_drop_objects_all_monster)
 # Recupérer les objets drop du monstre 
-    # Liste des objets drop du monstre
     # Récupérer les objets tous les objets que le monstre peut drop
-    # Prendre les objets droppable un par un
-    # retourner la liste des objets droppés par le monstre
+    # recupérer les objets drop avec proba
 
-    
-# Pour tous les objets que le monstre peut drop
+def get_monster_drop_objects(joueur):
+    liste_drop = []
+    for drop in joueur.enemies:
+        liste_drop.extend(drop.drop)
+    return liste_drop
+# Liste des objets drop du monstre
+    # Liste des objets droppés par le monstre
+    # Pour tous les monstres que le joueur a affronté
+        # Ajouter les objets droppés par le monstre à la liste des objets droppés par le monstre
+    # Retourner la liste des objets droppés par le monstre
+
+def liste_drop_objects_monster(db,joueur,liste_drop_objects_monster):
+    for drop in liste_drop_objects_monster:
+        rarity = get_rarity_of_object(db,drop)
+        if random.random() < rarity:
+            joueur.inventory.append(drop)
+# recupérer les objets drop avec proba
     # Pour tous les objets que le monstre peut drop
         # Récupérer la rareté de l'objet actuel
         # Si letirage au sort est concluant
             # Ajouter l'objet à la liste des objets droppés par le monstre
         
 
-
+def get_rarity_of_object(db,drop):
+    rarity_of_object = get_rarity_of_object_type(db,drop)
+    probability_of_rarity = get_probability_of_rarity(db,rarity_of_object)
+    return probability_of_rarity
 # Récupérer la rareté de l'objet actuel
     # Récupérer la rareté de l'objet actuel
     # Récupérer la probabilité de drop de rareté
+    # Retourner la probabilité de drop de rareté
 
 
-# Pour toutes les chances de drop
-    # Chosiir un nombre aléatoire entre 0 et 1
-    # Si le tirage est inférieur à la probabilité de drop, ajouter l'objet à la liste des objets droppés. 
-        # retourne True
-    # retourne False
+
 
         
 def copy_entity(entite):

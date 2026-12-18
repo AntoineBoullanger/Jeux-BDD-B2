@@ -38,8 +38,20 @@ class Character:
         self.hp -= degats
         if self.hp < 0:
             self.hp = 0
+    
+    def add_def(self, value):
+        self.defe += value
+    
+    def add_atk(self, value):
+        self.atk += value
         
-        
+    def add_hp(self, value):
+        if self.hp + value > self.max_HP:
+            self.hp = self.max_HP
+        else:
+            self.hp += value
+
+
 class Enemy(Character):
     def __init__(self, name, ATK, DEF, HP,drop):
         super().__init__(name, ATK, DEF, HP)

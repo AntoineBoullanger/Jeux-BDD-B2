@@ -70,6 +70,6 @@ def get_valid_choice(message, options, error_message):
     choice = inquirer.select(
         message=message,
         choices=options,
-        max_height=10,
+        max_height=100,
     ).execute()
     return options.index(choice) + 1
