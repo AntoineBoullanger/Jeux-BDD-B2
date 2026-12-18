@@ -83,7 +83,6 @@ def creer_equipe(db, joueur):
     while not joueur.est_equipe_complete():
         persos_dispo = creer_liste_persos_dispo(persos_db, joueur.equipe)
         choix = get_perso_choice(persos_dispo)-1
-        # Ajouter le personnage choisi à l'équipe avec épée, casque, plastron, jambière et bottes en emplacement vide
         add_perso_to_equipe(joueur, persos_dispo, choix)
     return joueur.equipe
 
@@ -102,8 +101,6 @@ def add_perso_to_equipe(joueur, persos_dispo, choix):
         weapon=None
         ))
 
-# Ajouter des emplacements pour épée, casque, plastron, jambière et bottes dans le dictionnaire du personnage
-    # retourner le personnage avec les équipements ajoutés
 
 
 def lancer_combat_a_mort(db, joueur):
@@ -243,9 +240,12 @@ def est_equipe_en_vie(equipe):
 def selectionner_monstre_aleatoire(joueur, monstres):
     # Sélectionner la difficulté en fonction de la vague
     # Sélectionner les personnages avec la difficulté 
-    # Retourner un monstre aléatoire parmi les monstres de la difficulté sélectionnée
-    enemie = random.choice(monstres)
-    joueur.enemies.append(Enemy(name=enemie["name"], ATK=enemie["ATK"], DEF=enemie["DEF"], HP=enemie["HP"], drop=enemie["drop"]))
+    # Ajouter les monstres jusqu'à ce que la liste enemis soit pleine
+        # Selectionner un perso aléatoire
+        enemie = random.choice(monstres)
+        # Ajouter un monstre aléatoire parmi les monstres de la difficulté sélectionnée
+        joueur.enemies.append(Enemy(name=enemie["name"], ATK=enemie["ATK"], DEF=enemie["DEF"], HP=enemie["HP"], drop=enemie["drop"]))
+        
 
 # Sélectionner la difficulté en fonction de la vague
     # Aller chercher toutes les difficultés dans la DB
@@ -273,6 +273,10 @@ def infliger_degats(atk, defn):
 def equipe_attaque_monstre(membres_en_vie, monstre):
     evenements = []
     for membre in membres_en_vie:
+        # recupérer les enemis en vie
+        # Si les enemis sont pas en vie
+            # break
+        # choisir un enemis en vie au hasard
         if est_entite_en_vie(monstre):
             evenements.append({"message": infliger_degats(membre, monstre),
                                "team": copy_team(membres_en_vie), "monster": copy_entity(monstre)})
@@ -281,9 +285,18 @@ def equipe_attaque_monstre(membres_en_vie, monstre):
 
 def monstre_attaque_equipe(monstre, equipe):
     evenements = []
+    # Récupérer les  membre en vie
+    # Si aucun membre en vie
+        # Retourne les événement
+    # Pour chaque montre
+        # Si le monstre est mort
+            # Passer au suivant
+        # Récupéere les membres en vie
+        # Si l'équipe est vivante
+            # quitter la boucle
+    membres_en_vie = recuperer_membres_en_vie(equipe)
     if not est_entite_en_vie(monstre):
         return []
-    membres_en_vie = recuperer_membres_en_vie(equipe)
     target = choose_target_in_team(membres_en_vie)
     evenements.append({"message": infliger_degats(monstre, target),
                        "monster": copy_entity(monstre), "team": copy_team(equipe)})
@@ -296,7 +309,6 @@ def lancer_vague(joueur):
         evenements += equipe_attaque_monstre(membres_en_vie, joueur.enemies[0])
         evenements += monstre_attaque_equipe(joueur.enemies[0], joueur.equipe)
         afficher_evenements(joueur, evenements)
-        # 
     return est_equipe_en_vie(joueur.equipe)
 
 def replay():
