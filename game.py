@@ -3,7 +3,7 @@ import random
 
 from constant import TEAM_SIZE, error_message_choice, TOP_SCORES_COUNT
 from interface import afficher_evenements, get_valid_choice, afficher_scores
-from models import Joueur
+from models import Joueur, Character, Enemy
 from utils import (
     enregistrer_score,
     est_nom_unique,
@@ -16,17 +16,14 @@ from utils import (
 def lancer_jeu(db):
     joueur = creer_joueur(db)
     while True:
-        equipe = creer_equipe(db)
-        waves = lancer_combat_a_mort(db, joueur, equipe)
+        creer_equipe(db, joueur)
+        waves = lancer_combat_a_mort(db, joueur)
         joueur.waves = waves
-        afficher_score(joueur)
+        joueur.afficher_score()
         afficher_leaderboard_joueur(db, joueur.to_db_score())
         if not replay():
             break
     enregistrer_score(db, joueur.to_db_score())
-    
-def afficher_score(joueur):
-    print(f"Score de {joueur.name}: {joueur.waves}")
 
 def est_nom_valide(nom, db):
     if len(nom) < 3 or len(nom) > 20:
@@ -45,15 +42,15 @@ def recuperer_nom_valide(db):
 
 def creer_joueur(db):
     nom_joueur = recuperer_nom_valide(db)
-    return Joueur(nom_joueur)
+    return Joueur(nom_joueur,0,0,[],[])
 
-def est_equipe_complete(equipe):
-    return len(equipe) >= TEAM_SIZE
+
 
 def creer_liste_persos_dispo(persos_db, equipe):
     persos_dispo = persos_db.copy()
-    for perso in equipe:
-        if perso in persos_dispo:
+    noms_equipe = [perso.name for perso in equipe]
+    for perso in persos_db:
+        if perso["name"] in noms_equipe:
             persos_dispo.remove(perso)
     return persos_dispo
 
@@ -78,30 +75,39 @@ def get_perso_choice(persos):
     choice = get_valid_choice(message, persos_choice, error_message_choice)
     return choice
 
-def creer_equipe(db):
+def creer_equipe(db, joueur):
     persos_db = recuperer_persos_db(db)
-    equipe = []
-    while not est_equipe_complete(equipe):
-        persos_dispo = creer_liste_persos_dispo(persos_db, equipe)
-        choix = get_perso_choice(persos_dispo)
+    while not joueur.est_equipe_complete():
+        persos_dispo = creer_liste_persos_dispo(persos_db, joueur.equipe)
+        choix = get_perso_choice(persos_dispo)-1
         # Ajouter le personnage choisi à l'équipe avec épée, casque, plastron, jambière et bottes en emplacement vide
-        equipe.append(persos_dispo[choix - 1])
-    return equipe
+        joueur.equipe.append(Character(
+            name=persos_dispo[choix]["name"], 
+            ATK=persos_dispo[choix]["ATK"], 
+            DEF=persos_dispo[choix]["DEF"], 
+            HP=persos_dispo[choix]["HP"],
+            head=None,
+            chest=None,
+            legs=None,
+            feet=None,
+            weapon=None
+        ))
+    return joueur.equipe
 
 # Ajouter des emplacements pour épée, casque, plastron, jambière et bottes dans le dictionnaire du personnage
     # retourner le personnage avec les équipements ajoutés
 
 
-def lancer_combat_a_mort(db, joueur, equipe):
+def lancer_combat_a_mort(db, joueur):
     monstres = recuperer_monstres_db(db)
-    joueur.actual_wave = 1
+    joueur.actual_wave = joueur.waves + 1
     # Ajouter un inventaire pour les objets drop
-    while est_equipe_en_vie(equipe):
-        monstre = selectionner_monstre_aleatoire(monstres)
-        victoire = lancer_vague(joueur, equipe, monstre)
+    while est_equipe_en_vie(joueur.equipe):
+        selectionner_monstre_aleatoire(joueur , monstres)
+        victoire = lancer_vague(joueur)
         if victoire:
             joueur.actual_wave += 1
-
+        joueur.enemies.clear()
             # Afficher l'inventaire du joueur avec les objets drop du monstre
             
             
@@ -167,7 +173,14 @@ def lancer_combat_a_mort(db, joueur, equipe):
     
 
 # Faire les modifications statstiques sur le personnage
-    # Ajouter les stats de l'objet aux stats du personnage
+    # Ajouter les stats attaque et défense
+    # Ajouter les stats HP
+    
+# Ajouter les stats HP
+    # Si HP + PV actuels > HP max
+        # HP = HP max
+    # Sinon
+        # HP = HP + PV actuels
 
 
 # Recupérer les objets drop du monstre 
@@ -204,7 +217,7 @@ def copy_team(equipe):
     return [copy_entity(membre) for membre in equipe]
 
 def est_entite_en_vie(entite):
-    return entite["HP"] > 0
+    return entite.HP > 0
 
 def est_equipe_en_vie(equipe):
     for membre in equipe:
@@ -212,11 +225,12 @@ def est_equipe_en_vie(equipe):
             return True
     return False
 
-def selectionner_monstre_aleatoire(monstres):
+def selectionner_monstre_aleatoire(joueur, monstres):
     # Sélectionner la difficulté en fonction de la vague
     # Sélectionner les personnages avec la difficulté 
     # Retourner un monstre aléatoire parmi les monstres de la difficulté sélectionnée
-    return random.choice(monstres)
+    enemie = random.choice(monstres)
+    joueur.enemies.append(Enemy(name=enemie["name"], ATK=enemie["ATK"], DEF=enemie["DEF"], HP=enemie["HP"], drop=enemie["drop"]))
 
 # Sélectionner la difficulté en fonction de la vague
     # Aller chercher toutes les difficultés dans la DB
@@ -236,9 +250,9 @@ def choose_target_in_team(equipe):
 
 
 def infliger_degats(atk, defn):
-    degats = max(atk["ATK"] - defn["DEF"], 1)
-    defn["HP"] = max(defn["HP"] - degats, 0)
-    return f"{atk['name']} inflige {degats} degats a {defn['name']}"
+    degats = max(atk.ATK - defn.DEF, 1)
+    defn.HP = max(defn.HP - degats, 0)
+    return f"{atk.name} inflige {degats} degats a {defn.name}"
 
 
 def equipe_attaque_monstre(membres_en_vie, monstre):
@@ -260,19 +274,19 @@ def monstre_attaque_equipe(monstre, equipe):
                        "monster": copy_entity(monstre), "team": copy_team(equipe)})
     return evenements
 
-def lancer_vague(joueur, equipe, monstre):
-    while est_entite_en_vie(monstre) and est_equipe_en_vie(equipe):
+def lancer_vague(joueur):
+    while est_entite_en_vie(joueur.enemies[0]) and est_equipe_en_vie(joueur.equipe):
         evenements = []
-        membres_en_vie = recuperer_membres_en_vie(equipe)
-        evenements += equipe_attaque_monstre(membres_en_vie, monstre)
-        evenements += monstre_attaque_equipe(monstre, equipe)
+        membres_en_vie = recuperer_membres_en_vie(joueur.equipe)
+        evenements += equipe_attaque_monstre(membres_en_vie, joueur.enemies[0])
+        evenements += monstre_attaque_equipe(joueur.enemies[0], joueur.equipe)
         afficher_evenements(joueur, evenements)
         # 
-    return est_equipe_en_vie(equipe)
+    return est_equipe_en_vie(joueur.equipe)
 
 def replay():
     choice = get_valid_choice(
-        "Voulez-vous rejouer ?\n1. Oui\n2. Non\nEntrez votre choix: ",
+        "Entrez votre choix: ",
         ["1. Oui", "2. Non"], None)
     return choice == 1
 

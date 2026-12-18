@@ -28,17 +28,10 @@ def is_valid(choice, options):
         return False
     return True
 
-
 def get_menu_choice():
     message = create_menu_message()
     choice = get_valid_choice(message, MENU, error_message_choice)
     return choice
-
-def replay():
-    choice = get_valid_choice(
-        "Voulez-vous rejouer ?\n1. Oui\n2. Non\nEntrez votre choix: ",
-        ["1. Oui", "2. Non"], error_message_choice)
-    return choice == 1
 
 def afficher_leaderboard(db):
     scores_db = get_score_db(db)

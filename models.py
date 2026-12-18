@@ -1,8 +1,40 @@
+from constant import TEAM_SIZE
+
+
 class Joueur:
-    def __init__(self, name):
+    def __init__(self, name, waves, actual_wave, equipe, enemies):
         self.name = name
-        self.waves = 0
-        self.actual_wave = 0
+        self.waves = waves
+        self.actual_wave = actual_wave
+        self.equipe = equipe
+        self.enemies = enemies
+        
+    def afficher_score(self):
+        print(f"{self.name} a atteint la vague {self.waves}")
 
     def to_db_score(self):
         return {"player_name": self.name, "waves": self.waves}
+    
+    def est_equipe_complete(self):
+        return len(self.equipe) >= TEAM_SIZE
+    
+class Character:
+    def __init__(self, name, ATK, DEF, HP, head=None, chest=None, legs=None, feet=None, weapon=None):
+        self.name = name
+        self.ATK = ATK
+        self.DEF = DEF
+        self.HP = HP
+        self.head = head
+        self.chest = chest
+        self.legs = legs
+        self.feet = feet
+        self.weapon = weapon
+        
+        
+class Enemy(Character):
+    def __init__(self, name, ATK, DEF, HP,drop):
+        super().__init__(name, ATK, DEF, HP)
+        self.drop = drop
+        
+
+

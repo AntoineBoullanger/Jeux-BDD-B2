@@ -26,7 +26,7 @@ def creer_titre_tour(player):
 
 
 def creer_text_equipe(equipe):
-    return "\n".join([f"{membre['name']} - HP: {membre['HP']}" for membre in equipe])
+    return "\n".join([f"{membre.name} - HP: {membre.HP}" for membre in equipe])
 
 def creer_team_panel(equipe):
     text_equipe = creer_text_equipe(equipe)
@@ -35,7 +35,7 @@ def creer_team_panel(equipe):
     return col_team
 
 def creer_text_monstre(monstre):
-    return f"{monstre['name']} - HP: {monstre['HP']}"
+    return f"{monstre.name} - HP: {monstre.HP}"
 
 def creer_monstre_panel(monstre):
     text_monstre = creer_text_monstre(monstre)
