@@ -33,8 +33,8 @@ def creer_team_panel(equipe):
                      border_style="green", expand=True)
     return col_team
 
-def creer_text_monstre(monstre):
-    return f"{monstre.name} - HP: {monstre.hp}/{monstre.max_HP}"
+def creer_text_monstre(monstres):
+    return "\n".join([f"{monstre.name} - HP : {monstre.hp}/{monstre.max_HP}"for monstre in monstres])
 
 def creer_monstre_panel(monstre):
     text_monstre = creer_text_monstre(monstre)
